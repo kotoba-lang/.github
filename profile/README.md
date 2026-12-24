@@ -22,14 +22,22 @@ It prints `42`. For Linux x86_64, `curl` and checksums, see the
 [Amu quick start](https://github.com/kotoba-lang/amu#readme). This is a preview
 release. It is not signed, and no third party has qualified it yet.
 
+Nothing to install: **[run this program in your browser](https://kotoba-lang.org/play/#code=KG5zIGhlbGxvICg6ZXhwb3J0IFttYWluXSkpCgooZGVmbiBtYWluIFtdIDppNjQKICAoKyA0MCAyKSkK)**
+([日本語](https://kotoba-lang.org/ja/play/)). The page loads the Amu compiler as
+WebAssembly, and your code stays on your device.
+
 ## What is different
 
 - **A program has to ask.** Writing text, reading a file or opening a connection
   is a request to the host, and a request that was not granted is refused. Code
-  you did not write can do only what you allowed.
-- **Mistakes stop before the program runs.** Types are checked, a comparison is
-  not a number, and a missing value has its own type instead of `nil`.
+  you did not write can do only what you allowed. [See a refusal](https://kotoba-lang.org/play/#code=OzsgUmVhZGluZyBhIGZpbGUgaXMgYSByZXF1ZXN0IHRvIHRoZSBob3N0Lgo7OyBUaGlzIHBhZ2UgbmV2ZXIgZ3JhbnRzIGl0LCBzbyB0aGUgcHJvZ3JhbSBpcyByZWZ1c2VkLgoobnMgYXNrICg6ZXhwb3J0IFttYWluXSkpCgooZGVmbiBtYWluIFtdIDppNjQKICAoc3RyaW5nLWxlbmd0aAogICAgKHR5cGVkLWNhcC1jYWxsIDpmcy9hcHAtZGF0YSA6c3RyaW5nIDpzdHJpbmcgIm5vdGVzLnR4dCIpKSkK)
+- **Mistakes stop before the program runs.** Types are checked,
+  [a comparison is not a number](https://kotoba-lang.org/play/#code=OzsgKDwgMSAyKSBpcyBhIDpib29sLCBub3QgYSBudW1iZXIsIHNvIHRoaXMgZG9lcyBub3QgY29tcGlsZS4KOzsgVHJ5IChpZiAoPCAxIDIpIDQxIDApIGluIGl0cyBwbGFjZS4KKG5zIG1pc3Rha2UgKDpleHBvcnQgW21haW5dKSkKCihkZWZuIG1haW4gW10gOmk2NAogICgrIDEgKDwgMSAyKSkpCg), and
+  [a missing value](https://kotoba-lang.org/play/#code=OzsgaGFsZiByZXR1cm5zIGFuIG9wdGlvbiwgc28gbWFpbiBoYXMgdG8gc2F5IHdoYXQgYW4gb2RkIG51bWJlciBnaXZlcy4KOzsgVHJ5IDg1IGluIHBsYWNlIG9mIDg0LgoobnMgbWlzc2luZyAoOmV4cG9ydCBbbWFpbl0pKQoKKGRlZm4tIGhhbGYgW24gOmk2NF0gWzpvcHRpb24gOmk2NF0KICAoaWYgKD0gMCAocmVtIG4gMikpCiAgICAob3B0aW9uLXNvbWUtb2YgWzpvcHRpb24gOmk2NF0gKHF1b3QgbiAyKSkKICAgIChvcHRpb24tbm9uZS1vZiBbOm9wdGlvbiA6aTY0XSkpKQoKKGRlZm4gbWFpbiBbXSA6aTY0CiAgKGlmLXNvbWUgW2ggKGhhbGYgODQpXSBoIC0xKSkK) has its own type instead of `nil`.
 - **Integer overflow has one answer.** It wraps around, on every target.
+  [Run it](https://kotoba-lang.org/play/#code=OzsgVGhlIGxhcmdlc3QgOmk2NCBwbHVzIG9uZSBpcyB0aGUgc21hbGxlc3QgOmk2NCwgb24gZXZlcnkgdGFyZ2V0LgoobnMgb3ZlcmZsb3cgKDpleHBvcnQgW21haW5dKSkKCihkZWZuIG1haW4gW10gOmk2NAogICgrIDkyMjMzNzIwMzY4NTQ3NzU4MDcgMSkpCg)
+- **Work can have a limit.** Give a program a fixed amount of fuel, and a loop
+  that never ends is stopped. [Run it](https://kotoba-lang.org/play/#code=OzsgVGhpcyBsb29wIG5ldmVyIGVuZHMuIFRoZSBwcm9ncmFtIHN0b3BzIHdoZW4gaXRzIGZ1ZWwgaXMgdXNlZCB1cC4KKG5zIGZvcmV2ZXIgKDpleHBvcnQgW21haW5dKSkKCihkZWZuIG1haW4gW10gOmk2NAogIChsb29wIFtuIDBdCiAgICAocmVjdXIgKCsgbiAxKSkpKQo)
 - **Amu writes the machine code itself.** It produces AArch64, x86-64 and
   WebAssembly without a C compiler, a JVM or Node.js.
 
