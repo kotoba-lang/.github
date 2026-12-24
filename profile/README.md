@@ -49,8 +49,10 @@ WebAssembly, and your code stays on your device.
 | [`amu`](https://github.com/kotoba-lang/amu) | The native compiler |
 | [`kotoba`](https://github.com/kotoba-lang/kotoba) | The `kotoba` command, the host implementation and the libraries |
 
-New here? The [Amu course](https://kotoba-lang.org/docs/amu/) follows one small
-program from source to native code.
+New here? **[Take the tour](https://kotoba-lang.org/tour/)**
+([日本語](https://kotoba-lang.org/ja/tour/)): 19 short lessons that you change and run in
+the browser. After that, the [Amu course](https://kotoba-lang.org/docs/amu/) follows one
+small program from source to native code.
 
 ## How fast is it?
 
